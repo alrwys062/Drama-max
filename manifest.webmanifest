@@ -1,0 +1,10 @@
+{
+  "name": "DRAMA MAX",
+  "short_name": "DRAMA MAX",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090711",
+  "theme_color": "#090711",
+  "description": "مشغل قوائم القنوات الخاصة بك",
+  "icons": []
+}

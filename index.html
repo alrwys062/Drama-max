@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090711"><meta name="description" content="DRAMA MAX - مشغل قنواتك ومصادرك المفضلة">
+<title>DRAMA MAX</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="logo">D<span>+</span></div><div><b>DRAMA MAX</b><small>عالم الترفيه بين يديك</small></div></div>
+ <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">⚙</button>
+</header>
+<main>
+ <section class="hero"><div class="hero-copy"><span class="eyebrow">مرحباً بك في</span><h1>DRAMA <em>MAX</em></h1><p>شاهد مصادرك المفضلة في مكان واحد</p><button class="primary" id="addSourceHero">＋ إضافة قائمة قنوات</button></div><div class="hero-art">▶</div></section>
+ <section class="player-section">
+  <div class="section-head"><h2>المشغل</h2><span id="nowLabel">لم يتم اختيار قناة</span></div>
+  <div class="video-wrap"><video id="video" controls playsinline webkit-playsinline></video><div class="video-placeholder" id="placeholder"><div class="play-mark">▶</div><b>اختر قناة للبدء</b><small>يدعم HLS / M3U8 حسب المصدر والمتصفح</small></div></div>
+  <div class="player-meta"><div><b id="playingName">لا يوجد بث قيد التشغيل</b><small id="playingGroup">أضف قائمة قنوات للبدء</small></div><button id="stopBtn" class="secondary">إيقاف</button></div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h2>القنوات</h2><button class="text-btn" id="addSourceBtn">＋ إضافة مصدر</button></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="ابحث عن قناة..."><button id="favoritesOnly" class="filter-btn">♡ المفضلة</button></div>
+  <div class="chips" id="categories"><button class="chip active" data-cat="الكل">الكل</button></div>
+  <div class="channel-grid" id="channels"><div class="empty">لا توجد قنوات بعد.<br>أضف ملف M3U أو JSON تملك حق استخدامه.</div></div>
+ </section>
+ <section class="section source-section"><div class="section-head"><h2>مصادري</h2><button class="text-btn" id="manageBtn">إدارة</button></div><div id="sources" class="sources"><span class="muted">لم تتم إضافة مصادر.</span></div></section>
+</main>
+<nav class="bottom-nav"><button class="active" data-target="channels">▦<small>القنوات</small></button><button data-target="player-section">▶<small>المشغل</small></button><button id="navAdd">＋<small>إضافة</small></button></nav>
+<dialog id="sourceDialog"><form method="dialog" id="sourceForm"><div class="dialog-head"><h3>إضافة قائمة قنوات</h3><button class="icon-btn" value="cancel">✕</button></div>
+ <label>اسم المصدر (اختياري)<input id="sourceName" placeholder="قائمتي"></label>
+ <label>رابط قائمة M3U / JSON<input id="sourceUrl" type="url" placeholder="https://example.com/list.m3u"></label>
+ <div class="or">أو اختر ملفاً من جهازك</div><label class="file-label">اختيار ملف M3U / M3U8 / JSON<input id="sourceFile" type="file" accept=".m3u,.m3u8,.json,text/plain,application/json"></label>
+ <p class="hint">قد تمنع بعض المواقع تحميل القوائم عبر المتصفح بسبب CORS. في هذه الحالة نزّل الملف ثم استورده من جهازك.</p>
+ <div class="dialog-actions"><button class="secondary" value="cancel">إلغاء</button><button class="primary" id="importBtn" type="button">استيراد</button></div></form></dialog>
+<dialog id="settingsDialog"><form method="dialog"><div class="dialog-head"><h3>الإعدادات</h3><button class="icon-btn" value="cancel">✕</button></div>
+ <label class="check"><input type="checkbox" id="autoplay"> تشغيل القناة تلقائياً عند اختيارها</label>
+ <label class="check"><input type="checkbox" id="remember"> تذكر آخر قناة</label>
+ <button class="danger" id="clearBtn" type="button">حذف القنوات والمصادر المحفوظة</button>
+ <p class="hint">التطبيق مشغل للمصادر التي تضيفها. لا يتضمن اشتراكات أو روابط بث غير مرخصة.</p></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script><script src="app.js"></script>
+</body></html>

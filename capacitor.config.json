@@ -1,0 +1,9 @@
+{
+  "appId": "com.dramamax.player",
+  "appName": "DRAMA MAX",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
