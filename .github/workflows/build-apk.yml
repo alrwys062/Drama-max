@@ -1,4 +1,3 @@
-
 name: Build DRAMA MAX APK
 
 on:
@@ -13,12 +12,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -29,28 +27,37 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install dependencies
+      - name: Install npm packages
         run: npm install
 
-      - name: Prepare web files
+      - name: Prepare web directory
         run: |
+          rm -rf www
           mkdir -p www
           cp index.html style.css app.js manifest.webmanifest www/
+          test -s www/index.html
+          test -s www/style.css
+          test -s www/app.js
 
-      - name: Add Android
+      - name: Validate Capacitor configuration
+        run: |
+          node -e "const c=require('./capacitor.config.json'); if(c.webDir!=='www') throw new Error('capacitor webDir must be www'); console.log('Capacitor config OK')"
+
+      - name: Add Android platform
         run: npx cap add android
 
-      - name: Sync Android
+      - name: Sync Android platform
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Build debug APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --no-daemon assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: DRAMA-MAX-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
