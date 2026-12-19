@@ -25,7 +25,23 @@
   <div class="chips" id="categories"><button class="chip active" data-cat="الكل">الكل</button></div>
   <div class="channel-grid" id="channels"><div class="empty">لا توجد قنوات بعد.<br>أضف ملف M3U أو JSON تملك حق استخدامه.</div></div>
  </section>
- <section class="section source-section"><div class="section-head"><h2>مصادري</h2><button class="text-btn" id="manageBtn">إدارة</button></div><div id="sources" class="sources"><span class="muted">لم تتم إضافة مصادر.</span></div></section>
+ <section class="section tools-section" id="developer-tools">
+ <div class="section-head"><h2>أدوات المطور</h2><span>إدارة وفحص مصادر البث</span></div>
+ <div class="tool-grid">
+  <button class="tool-card" data-tool="check"><span>⌁</span><b>فحص الروابط</b><small>اختبار توفر روابط البث</small></button>
+  <button class="tool-card" data-tool="import"><span>⇧</span><b>استيراد واستخراج</b><small>قراءة قوائم M3U وJSON</small></button>
+  <button class="tool-card" data-tool="headers"><span>⚙</span><b>هيدرز المصدر</b><small>User-Agent وReferer</small></button>
+  <button class="tool-card" data-tool="export"><span>⇩</span><b>تصدير القوائم</b><small>حفظ M3U أو JSON</small></button>
+  <button class="tool-card" data-tool="diagnostics"><span>◉</span><b>التشخيص</b><small>فحص إعدادات المشغل</small></button>
+  <button class="tool-card" data-tool="refresh"><span>↻</span><b>تحديث المصادر</b><small>إعادة تحميل قائمة من رابط</small></button>
+ </div>
+ <div class="tool-panel" id="toolPanel">
+  <div class="tool-panel-head"><b id="toolTitle">مركز أدوات المطور</b><button id="closeTool" class="text-btn">إغلاق</button></div>
+  <div id="toolBody"><p class="muted">اختر إحدى الأدوات لإدارة قوائمك ومصادرك.</p></div>
+ </div>
+ <p class="hint tools-note">الأدوات تعمل على قوائم وروابط تملك حق استخدامها. لا تتجاوز DRM أو تسجيل الدخول أو حماية خدمات الطرف الثالث. فحص الروابط من المتصفح محدود بسياسة CORS وقد لا يكشف حالة بعض الخوادم بدقة.</p>
+</section>
+<section class="section source-section"><div class="section-head"><h2>مصادري</h2><button class="text-btn" id="manageBtn">إدارة</button></div><div id="sources" class="sources"><span class="muted">لم تتم إضافة مصادر.</span></div></section>
 </main>
 <nav class="bottom-nav"><button class="active" data-target="channels">▦<small>القنوات</small></button><button data-target="player-section">▶<small>المشغل</small></button><button id="navAdd">＋<small>إضافة</small></button></nav>
 <dialog id="sourceDialog"><form method="dialog" id="sourceForm"><div class="dialog-head"><h3>إضافة قائمة قنوات</h3><button class="icon-btn" value="cancel">✕</button></div>
@@ -34,6 +50,12 @@
  <div class="or">أو اختر ملفاً من جهازك</div><label class="file-label">اختيار ملف M3U / M3U8 / JSON<input id="sourceFile" type="file" accept=".m3u,.m3u8,.json,text/plain,application/json"></label>
  <p class="hint">قد تمنع بعض المواقع تحميل القوائم عبر المتصفح بسبب CORS. في هذه الحالة نزّل الملف ثم استورده من جهازك.</p>
  <div class="dialog-actions"><button class="secondary" value="cancel">إلغاء</button><button class="primary" id="importBtn" type="button">استيراد</button></div></form></dialog>
+<dialog id="headersDialog"><form method="dialog" id="headersForm"><div class="dialog-head"><h3>هيدرز المصدر</h3><button class="icon-btn" value="cancel">✕</button></div>
+ <label>المصدر<select id="headerSource"></select></label>
+ <label>User-Agent<input id="userAgent" placeholder="اتركه فارغاً لاستخدام الافتراضي"></label>
+ <label>Referer<input id="referer" placeholder="https://example.com/"></label>
+ <p class="hint">تُحفظ القيم محلياً للمصادر التي تملك تصريحاً باستخدامها. دعم إرسال الهيدرز يختلف حسب المتصفح وطريقة تشغيل الفيديو.</p>
+ <button class="primary" id="saveHeaders" type="button">حفظ الإعدادات</button></form></dialog>
 <dialog id="settingsDialog"><form method="dialog"><div class="dialog-head"><h3>الإعدادات</h3><button class="icon-btn" value="cancel">✕</button></div>
  <label class="check"><input type="checkbox" id="autoplay"> تشغيل القناة تلقائياً عند اختيارها</label>
  <label class="check"><input type="checkbox" id="remember"> تذكر آخر قناة</label>
