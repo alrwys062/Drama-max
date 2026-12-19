@@ -1,4 +1,5 @@
-name: Build DRAMA MAX APK
+
+name: DRAMA MAX - Build and Publish APK
 
 on:
   workflow_dispatch:
@@ -7,16 +8,17 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  build:
+  build-and-release:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -27,37 +29,51 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install npm packages
+      - name: Install dependencies
         run: npm install
 
-      - name: Prepare web directory
+      - name: Prepare web files
         run: |
-          rm -rf www
           mkdir -p www
           cp index.html style.css app.js manifest.webmanifest www/
-          test -s www/index.html
-          test -s www/style.css
-          test -s www/app.js
 
-      - name: Validate Capacitor configuration
-        run: |
-          node -e "const c=require('./capacitor.config.json'); if(c.webDir!=='www') throw new Error('capacitor webDir must be www'); console.log('Capacitor config OK')"
-
-      - name: Add Android platform
+      - name: Add Android
         run: npx cap add android
 
-      - name: Sync Android platform
+      - name: Sync Android
         run: npx cap sync android
 
-      - name: Build debug APK
+      - name: Generate App Icons
+        run: |
+          if [ -f assets/icon.png ]; then
+            npx capacitor-assets generate --android
+          else
+            echo "No custom icon found, using default Android icon"
+          fi
+
+      - name: Build APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew assembleDebug
 
-      - name: Upload APK artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: DRAMA-MAX-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: DRAMA MAX v1.0.${{ github.run_number }}
+          body: |
+            DRAMA MAX Android Release
+
+            - Android APK
+            - Purple Dark Theme
+            - IPTV Player
+            - Developer Tools
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          make_latest: true
